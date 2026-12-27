@@ -6,4 +6,4 @@ This is a design proposal, not an official website. People, dates, prices and co
 
 - `config.js` holds the name, contacts, programmes, prices and texts.
 - No build step: serve the folder with any static server.
-- Fonts: Reem Kufi and Alyamama (open licence, Google Fonts). Photos: Unsplash.
+- Fonts: Reem Kufi and Alyamama (open licence, Google Fonts). Photos: Unsplash. Sand and asphalt textures: Poly Haven (CC0).
