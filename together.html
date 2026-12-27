@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12343d">
+<title>الجوال والمكتب معاً | المناسك، نسخة عرض</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alyamama:wght@300..900&family=Reem+Kufi:wght@400..700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+html, body { height: 100% } body { display: flex; flex-direction: column; background: var(--sky2); height: 100dvh }
+.story { background: #fff; padding: .9rem max(1rem, 3vw); display: grid; grid-template-columns: 1fr auto; gap: .3rem 2rem; align-items: center }
+.story h1 { font: 700 1.25rem/1.5 var(--text); word-spacing: 0 } .story p { max-width: 60em }
+.dots { display: flex; gap: .3rem; grid-column: 1 / -1 } .dots i { flex: 1; height: 4px; background: var(--sky2); border-radius: 2px } .dots .on { background: var(--ink) }
+.pair { flex: 1; min-height: 0; display: grid; grid-template-columns: 24.5rem minmax(0, 1fr); gap: 1.2rem; padding: 1.2rem max(1rem, 3vw) }
+iframe { width: 100%; height: 100%; border: 0; background: #fff; border-radius: 16px; display: block }
+.dev { background: var(--ink); padding: .6rem; border-radius: 28px; min-height: 0 } .dev iframe { border-radius: 20px } .off { min-height: 0 }
+.sw { display: none }
+@media (max-width: 900px) {
+  .strip { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; flex: none } .story { grid-template-columns: 1fr; padding: .7rem 1rem } .story h1 { font-size: 1.125rem } .story p { font-size: 1rem; line-height: 1.55 } .story .btn { min-height: 2.75rem }
+  .sw { display: grid; grid-template-columns: 1fr 1fr; background: #fff; padding: 0 1rem .5rem } .sw button { min-height: 2.75rem; text-align: center; font-weight: 600; border-radius: 10px } .sw [aria-pressed=true] { background: var(--sky) }
+  .pair { grid-template-columns: 1fr; padding: 0 } .dev { padding: 0; border-radius: 0 } .pair iframe { border-radius: 0 } .pair[data-show=phone] .off, .pair[data-show=office] .dev { display: none }
+}
+</style>
+</head>
+<body><script type="module" src="together.js"></script></body>
+</html>

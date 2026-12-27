@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12343d">
+<title>الهوية الجديدة | المناسك، نسخة عرض</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alyamama:wght@300..900&family=Reem+Kufi:wght@400..700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+.wrap { width: min(76rem, 100% - clamp(2rem, 8vw, 7rem)); margin-inline: auto }
+.mark { background: linear-gradient(#a8bccc, var(--sky)); padding: clamp(4rem, 11vw, 9rem) 0; text-align: center; overflow: hidden } .mark .logo { font-size: clamp(3.6rem, 14vw, 12rem) } .mark p { margin-top: 1.6rem; font-size: 1.25rem }
+.s { padding: clamp(2.8rem, 6vw, 5rem) 0 } .s h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem) } .s .lead { max-width: 40em; margin-top: .6rem; font-size: 1.125rem }
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; margin-top: 2.2rem }
+.cols { display: grid; grid-template-columns: 2.2fr 1.6fr 1.2fr 1fr .6fr .6fr; margin-top: 2rem; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--line) } .cols div { min-height: 12rem; padding: 1rem; display: flex; flex-direction: column; justify-content: end; line-height: 1.5 }
+.type { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 1.6rem } .type .a { font: 500 clamp(2.6rem, 6vw, 4.6rem)/1.35 'Reem Kufi', sans-serif } .type .b { font-size: 1.375rem }
+.use { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.4rem; margin-top: 2rem } .use figure { background: var(--sky); border-radius: 16px; padding: clamp(1.4rem, 4vw, 3rem); display: grid; align-content: center; justify-items: center; gap: 1.4rem; min-height: 20rem; min-width: 0 } .use figcaption { color: var(--soft); text-align: center }
+.sign { background: var(--ink); color: #fff; padding: 2rem 1rem; border-radius: 6px; width: 100%; text-align: center } .sign .logo { font-size: clamp(2.6rem, 6.5vw, 5.4rem) } .sign b { display: block; font-size: 1.5rem; margin-top: 1.2rem }
+.tag2 { background: #fff; width: 12rem; border-radius: 14px; padding: 2.6rem 1.2rem 1.4rem; position: relative; text-align: center; border-bottom: .9rem solid var(--ink) } .tag2::before { content: ''; position: absolute; top: .9rem; left: calc(50% - .5rem); width: 1rem; height: 1rem; border-radius: 50%; background: var(--sky) } .tag2 .logo { font-size: 1.9rem } .tag2 b { display: block; font: 500 3.4rem/1.2 var(--head); margin-top: .8rem }
+.paper { background: #fff; width: min(26rem, 100%); padding: 1.8rem; display: grid; gap: 1rem } .paper .logo { font-size: 2rem } .paper hr { border: 0; border-top: 3px solid var(--ink); width: 100%; margin: 0 }
+.arm { background: var(--canopy); padding: 1.4rem 2rem; border-radius: 10px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap } .arm .logo { font-size: 2.2rem }
+@media (max-width: 800px) { .why, .type, .use { grid-template-columns: minmax(0, 1fr) } .cols { grid-template-columns: 1fr 1fr } .cols div { min-height: 7rem } }
+</style>
+</head>
+<body><div id="page"></div><script type="module">
+import * as s from './store.js'
+import { C } from './config.js'
+import { strip, page, to } from './ui.js'
+const { t } = s, mark = `<span class="logo">${C.logo}</span>`
+page({ on: {}, draw: () => `${strip('brand')}<main>
+<section class="mark"><div class="wrap"><h1 style="line-height:1">${mark}</h1><p>${t('للحج والعمرة', 'Hajj and Umrah')}</p></div></section>
+<section class="s"><div class="wrap"><h2>${t('الاسم وحده يكفي', 'The name is enough')}</h2><p class="lead">${t('مدّة الحرف بين النون والألف هي الطريق من الدوحة إلى مكة. والخط نفسه يرسم مراحل الرحلة في صفحة كل مسافر.', 'The long stroke inside the name is the road from Doha to Makkah. The same line draws the stages of the trip on every traveller’s page.')}</p>
+<div class="why"><div><h3>${t('لا صورة للكعبة في الشعار', 'No picture of the Kaaba in the logo')}</h3><p>${t('الشعار يُطبع على الحقائب والأكياس والأوراق، وقد يُرمى أو يوطأ. لذلك أبقينا الصور المقدسة خارجه.', 'A logo is printed on bags, tags and paper that may be thrown away or stepped on, so holy places stay out of it.')}</p></div><div><h3>${t('يُقرأ من بعيد', 'Readable from far away')}</h3><p>${t('لون واحد وحروف عريضة: يعرفه المسافر على لوحة التجمع وعلى زجاج الباص.', 'One colour and broad letters: easy to find on a meeting sign or a bus window.')}</p></div><div><h3>${t('أصله عربي قديم', 'Rooted in early Arabic')}</h3><p>${t('الحروف من الخط الكوفي، من أقدم خطوط الكتابة العربية، بلا زخرفة زائدة.', 'The letters come from Kufic, among the oldest styles of Arabic writing, with no added ornament.')}</p></div></div></div></section>
+<section class="s" style="padding-top:0"><div class="wrap"><h2>${t('ألوان الطريق', 'The colours of the road')}</h2><div class="cols"><div style="background:var(--ink);color:#fff"><b>${t('ليل الطريق', 'Night road')}</b><span class="ltr">#12343D</span></div><div style="background:var(--sky)"><b>${t('أول الضوء', 'First light')}</b><span class="ltr">#DFE9ED</span></div><div style="background:var(--canopy)"><b>${t('المظلات', 'Canopy')}</b><span class="ltr">#EADCCF</span></div><div><b>${t('الرخام', 'Marble')}</b><span class="ltr">#FFFFFF</span></div><div style="background:var(--brass);color:#fff"><b>${t('يحتاجكم', 'Needs you')}</b></div><div style="background:var(--green);color:#fff"><b>${t('جاهز', 'Ready')}</b></div></div></div></section>
+<section class="s" style="padding-top:0"><div class="wrap"><h2>${t('خطّان لا أكثر', 'Two typefaces, no more')}</h2><div class="type"><div><p class="a"><span dir="rtl" lang="ar">من الدوحة إلى المدينة</span></p><p class="muted">${t('ريم كوفي للاسم وحده', 'Reem Kufi, for the name only')}</p></div><div><p class="b">${t('التجمع قبل موعد التحرك بساعة. أحضروا الجوازات الأصلية، والأدوية في حقيبة اليد.', 'Meet one hour before departure. Bring your original passports, and keep medicines in your hand bag.')}</p><p class="muted">${t('اليمامة لكل ما يُقرأ، ويكبر لمن يحتاج', 'Alyamama, for everything that is read, and it grows for those who need it')}</p></div></div></div></section>
+<section class="s" style="padding-top:0"><div class="wrap"><h2>${t('على أرض الواقع', 'In use')}</h2><div class="use"><figure><div class="sign">${mark}<b>${t('باص 14', 'Bus 14')}</b></div><figcaption>${t('لوحة نقطة التجمع', 'Meeting point sign')}</figcaption></figure><figure><div class="tag2">${mark}<b>14</b><span>${t('مكة، غرفة 7', 'Makkah, room 7')}</span></div><figcaption>${t('بطاقة الحقيبة، من دون اسم صاحبها', 'Bag tag, without the owner’s name')}</figcaption></figure><figure><div class="arm">${mark}<b>${t('مشرف الرحلة', 'Trip leader')}</b></div><figcaption>${t('شارة المشرف', 'Leader’s armband')}</figcaption></figure><figure><div class="paper">${mark}<hr><p>${t('إيصال استلام', 'Receipt')}<br><span class="muted">${C.address[s.lang()]}<br><span class="ltr">${C.phone}</span></span></p></div><figcaption>${t('أوراق المكتب', 'Office paper')}</figcaption></figure></div>
+<p style="margin-top:2.4rem"><a class="btn" href="${to('together.html')}">${t('شاهدوا الجوال والمكتب معاً', 'See the phone and office together')}</a></p></div></section></main>` })
+</script></body>
+</html>
