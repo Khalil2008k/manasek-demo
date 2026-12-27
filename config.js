@@ -64,3 +64,21 @@ export const pack0 = [
   { ar: 'شاحن الجوال، وشريحة تعمل في السعودية', en: 'Phone charger, and a SIM that works in Saudi Arabia' },
   { ar: 'غطاء خفيف للنوم في الباص', en: 'A light blanket for the bus' },
 ]
+
+// Sample team. Every name and number here is made up.
+export const staff = {
+  mgr: { ar: 'المدير', en: 'Manager', job: 'mgr' }, desk: { ar: 'مكتب الاستقبال', en: 'Front desk', job: 'desk' }, run: { ar: 'مندوب التأشيرات', en: 'Visa runner', job: 'run' },
+  l1: { ar: 'سامي عوض', en: 'Sami Awad', job: 'leader' }, l2: { ar: 'فارس نجم', en: 'Fares Najm', job: 'leader' }, l3: { ar: 'كريم حداد', en: 'Karim Haddad', job: 'leader' }, l4: { ar: 'ياسر منصف', en: 'Yasser Monsef', job: 'leader' },
+  d1: { ar: 'حسن رفعت', en: 'Hassan Rifaat', job: 'driver' }, d2: { ar: 'يوسف عمران', en: 'Yousef Omran', job: 'driver' }, d3: { ar: 'منير طه', en: 'Mounir Taha', job: 'driver' }, d4: { ar: 'عماد زكي', en: 'Emad Zaki', job: 'driver' }, d5: { ar: 'سعيد لطفي', en: 'Said Lotfy', job: 'driver' }, d6: { ar: 'رضا جابر', en: 'Reda Gaber', job: 'driver' },
+}
+export const jobs = { mgr: { ar: 'الإدارة', en: 'Management' }, desk: { ar: 'المكتب', en: 'Office' }, run: { ar: 'التأشيرات', en: 'Visas' }, leader: { ar: 'مشرف رحلات', en: 'Trip leader' }, driver: { ar: 'سائق', en: 'Driver' } }
+// Places the bus passes, in the order it passes them going out.
+export const stops = {
+  doha: { ar: 'الدوحة', en: 'Doha' }, border: { ar: 'منفذ أبو سمرة', en: 'Abu Samra border' }, hofuf: { ar: 'الهفوف', en: 'Hofuf' }, riyadh: { ar: 'الرياض', en: 'Riyadh' }, qassim: { ar: 'القصيم', en: 'Qassim' }, taif: { ar: 'الطائف', en: 'Taif' }, madinah: { ar: 'المدينة', en: 'Madinah' }, makkah: { ar: 'مكة', en: 'Makkah' },
+}
+export const passes = { md: ['doha', 'border', 'hofuf', 'riyadh', 'qassim', 'madinah'], mk: ['doha', 'border', 'hofuf', 'riyadh', 'taif', 'makkah'] }
+// One tap each, for the driver and the leader. go: the bus is moving after it.
+export const ups = {
+  move: { ar: 'تحركنا', en: 'We are moving', i: 'navigation-arrow', go: 1 }, stop: { ar: 'وقفة راحة', en: 'Rest stop', i: 'coffee', go: 0 }, border: { ar: 'وصلنا الحدود', en: 'At the border', i: 'barricade', go: 0 }, crossed: { ar: 'عبرنا الحدود', en: 'Across the border', i: 'check', go: 1 },
+  swap: { ar: 'تبدّل السائق', en: 'Drivers swapped', i: 'user-switch', go: 1 }, late: { ar: 'زحام، سنتأخر', en: 'Traffic, running late', i: 'hourglass-medium', go: 1 }, help: { ar: 'نحتاج إلى مساعدة', en: 'We need help', i: 'warning', go: 0 }, here: { ar: 'وصلنا', en: 'We have arrived', i: 'flag-checkered', go: 0 },
+}

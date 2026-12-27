@@ -1,7 +1,8 @@
 import * as s from '../store.js'
-import { C, programs, docs, cities, hotels } from '../config.js'
+import { C, programs, docs, cities, hotels, passes, stops } from '../config.js'
 import { qrSvg } from '../qr.js'
-import { $, esc, logo, strip, dialog, head, page, close, toast, busMap } from '../ui.js'
+import { $, esc, logo, strip, dialog, head, page, close, toast, turn, busMap } from '../ui.js'
+import { ic } from '../icons.js'
 const { t, L } = s
 
 const pics = {} // photos stay in this page's memory only
@@ -30,45 +31,47 @@ const news = () => trip().ann.length ? `<section class="pad"><h2>${t('أخبار
 function home() {
   if (day) return travel()
   const b = bk(), tr = trip(), at = stage(), [k, h, p, a] = next(), d = s.daysTo(tr.date)
-  return `<section class="trip"><h1>${t(`عمرة ${s.nDays(prog().days)}`, `${prog().days}-day Umrah`)}</h1><p>${s.fdate(tr.date)}<br>${s.hijri(tr.date)}</p>
+  return `<section class="hero"><img src="${C.img(C.pics.dunes, 900, 1100)}" alt=""><div class="when"><h1>${t(`عمرة ${s.nDays(prog().days)}`, `${prog().days}-day Umrah`)}</h1><p>${s.fdate(tr.date)}<br>${s.hijri(tr.date)}</p></div>
   <p class="big">${d > 0 ? `<b class="num">${d}</b><span>${t(d === 1 ? 'يوم على السفر' : d === 2 ? 'يومان على السفر' : d <= 10 ? 'أيام على السفر' : 'يوماً على السفر', d === 1 ? 'day to go' : 'days to go')}</span>` : t('اليوم موعد السفر', 'You travel today')}</p>
-  <ol class="way" style="--at:${at}">${[t('الحجز', 'Booking'), t('المستندات', 'Papers'), t('التأشيرات', 'Visas'), bus() ? t('المقاعد', 'Seats') : t('الطيران', 'Flight'), t('السفر', 'Travel')].map((x, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"${i === at ? ' aria-current="step"' : ''}>${x}</li>`).join('')}</ol></section>
-  <section class="todo ${k}" aria-live="polite"><h2>${h}</h2><p>${p}</p>${a}</section>
+  <ol class="way" style="--at:${at}">${[[t('الحجز', 'Booking'), 'check'], [t('المستندات', 'Papers'), 'files'], [t('التأشيرات', 'Visas'), 'identification-card'], bus() ? [t('المقاعد', 'Seats'), 'seat'] : [t('الطيران', 'Flight'), 'airplane-tilt'], [t('السفر', 'Travel'), bus() ? 'bus' : 'suitcase-rolling']].map(([x, i], n) => `<li class="${n < at ? 'done' : n === at ? 'now' : ''}"${n === at ? ' aria-current="step"' : ''}><i>${ic(n < at ? 'check' : i)}</i>${x}</li>`).join('')}</ol></section>
+  <div class="over"><section class="todo ${k}" aria-live="polite"><h2>${h}</h2><p>${p}</p>${a}</section>
   <section class="pad"><h2>${t('المسافرون', 'Travellers')}</h2><ul class="list">${s.peopleIn(b).map((x) => { const st = s.pstat(x); return `<li><b>${esc(L(x.name))}</b><span class="tag ${st}">${s.statText(st)}</span></li>` }).join('')}</ul></section>
   ${news()}
-  <section class="pad row"><button class="btn line" data-do="talk">${t('تواصلوا معنا', 'Talk to us')}</button><button class="btn line" data-do="msgs">${t('رسائل واتساب', 'WhatsApp messages')}</button></section>
-  <p class="pad muted" style="padding-top:0"><button class="link" data-do="day">${t('للعرض: شاهدوا الصفحة يوم السفر', 'Demo: see this page on travel day')}</button></p>`
+  <section class="pad two"><button class="act" data-do="talk">${ic('phone')}${t('تواصلوا معنا', 'Talk to us')}</button><button class="act" data-do="msgs">${ic('chat-circle-text')}${t('رسائل واتساب', 'WhatsApp messages')}</button></section>
+  <p class="pad muted" style="padding-top:0"><button class="link" data-do="day">${t('للعرض: شاهدوا الصفحة يوم السفر', 'Demo: see this page on travel day')}</button></p></div>`
 }
 function travel() {
-  const tr = trip()
-  return `<section class="trip"><h1>${t('اليوم موعد السفر', 'You travel today')}</h1><p class="big"><b class="num">${s.ftime(s.less(prog().time, 60))}</b></p><p>${t('كونوا عند نقطة التجمع في هذا الوقت.', 'Be at the meeting point by this time.')}<br>${place()}</p></section>
-  <section class="todo"><h2>${bus() ? tr.bus ? t(`باص رقم ${tr.bus}`, `Bus ${tr.bus}`) : t('رقم الباص يصلكم قبل السفر', 'The bus number will reach you before travel') : t('رحلتكم بالطائرة', 'You fly today')}</h2><p>${t(`مشرفكم ${tr.leader.ar}. أظهروا التذكرة له قبل الصعود.`, `Your leader is ${tr.leader.en}. Show your ticket before boarding.`)}</p><a class="btn" href="#tickets">${t('افتحوا التذاكر', 'Open tickets')}</a></section>
-  <section class="pad"><h2>${t('قبل أن تخرجوا من البيت', 'Before you leave home')}</h2><ul class="list"><li>${t('الجواز الأصلي لكل مسافر', 'The original passport for each person')}</li><li>${t('البطاقة القطرية الأصلية', 'The original Qatar ID')}</li><li>${t('الأدوية في حقيبة اليد', 'Medicines in the hand bag')}</li></ul></section>
+  const tr = trip(), w = s.leaderOf(tr), to = prog().legs.find(([c]) => passes[c])?.[0] || 'mk'
+  return `<section class="hero night"><img src="${C.img(C.pics.doha, 900, 1100)}" alt=""><div class="when"><h1>${t('اليوم موعد السفر', 'You travel today')}</h1></div><p class="big"><b class="num">${s.ftime(s.less(prog().time, 60))}</b><span>${t('كونوا عند نقطة التجمع', 'Be at the meeting point')}<br>${place()}</span></p></section>
+  <div class="over"><section class="todo"><h2>${bus() ? tr.bus ? t(`باص رقم ${tr.bus}`, `Bus ${tr.bus}`) : t('رقم الباص يصلكم قبل السفر', 'The bus number will reach you before travel') : t('رحلتكم بالطائرة', 'You fly today')}</h2><p>${t('أظهروا التذكرة للمشرف قبل الصعود.', 'Show your ticket to the leader before boarding.')}</p><a class="btn" href="#tickets">${ic('qr-code')}${t('افتحوا التذاكر', 'Open tickets')}</a></section>
+  <section class="pad"><h2>${t('مشرف رحلتكم', 'Your trip leader')}</h2><div class="lead"><span class="disc">${ic('flag-checkered')}</span><div><b>${L(w)}</b><span class="muted">${t('معكم من التجمع حتى العودة', 'With you from the meeting point until you are home')}</span></div></div></section>
+  ${bus() ? `<section class="pad"><h2>${t('الطريق', 'The road')}</h2><ol class="stops">${passes[to].map((x) => `<li>${L(stops[x])}</li>`).join('')}</ol><p class="muted">${t('من 20 إلى 24 ساعة تقريباً مع الاستراحات.', 'About 20 to 24 hours with stops.')}</p></section>` : ''}
+  <section class="pad"><h2>${t('قبل أن تخرجوا من البيت', 'Before you leave home')}</h2><ul class="list ico"><li>${ic('book-open-text')}${t('الجواز الأصلي لكل مسافر', 'The original passport for each person')}</li><li>${ic('identification-card')}${t('البطاقة القطرية الأصلية', 'The original Qatar ID')}</li><li>${ic('first-aid')}${t('الأدوية في حقيبة اليد', 'Medicines in the hand bag')}</li></ul></section>
   ${news()}
-  <p class="pad"><button class="link" data-do="day">${t('ارجعوا إلى صفحة ما قبل السفر', 'Back to the page before travel')}</button></p>`
+  <p class="pad"><button class="link" data-do="day">${t('ارجعوا إلى صفحة ما قبل السفر', 'Back to the page before travel')}</button></p></div>`
 }
 const dtext = { ok: ['مقبول', 'Accepted'], new: ['وصلنا، نراجعه الآن', 'Received, we are checking it'], none: ['لم يصلنا بعد', 'Not sent yet'], bad: ['نحتاج إليه مرة أخرى', 'We need it again'] }
 function papers() {
   return `<section class="pad"><h1 class="title">${t('المستندات', 'Papers')}</h1><p class="muted">${t('ثلاثة مستندات لكل مسافر. في نسخة العرض تبقى الصور على جهازكم.', 'Three papers for each traveller. In this demo, pictures stay on your device.')}</p>
-  ${s.peopleIn(bk()).map((p) => `<article class="who"><header><h3>${esc(L(p.name))}</h3><span class="tag ${s.pstat(p)}">${s.statText(s.pstat(p))}</span></header>${Object.entries(p.docs).map(([k, d]) => `<div class="doc"><span class="pic ${d.s}" ${pics[p.id + k] ? `style="background-image:url(${pics[p.id + k]})"` : ''} aria-hidden="true">${pics[p.id + k] ? '' : d.s === 'ok' ? '✓' : d.s === 'new' ? '…' : '!'}</span><div><b>${L(docs[k])}</b><small class="${d.s === 'bad' ? 'err' : ''}">${d.s === 'bad' && d.why ? esc(L(d.why)) : t(...dtext[d.s])}</small></div>${d.s === 'none' || d.s === 'bad' ? `<button class="btn small" data-do="shoot" data-id="${p.id}" data-k="${k}" aria-label="${t('إرسال', 'Send')} ${L(docs[k])}، ${esc(L(p.name))}">${t('إرسال', 'Send')}</button>` : ''}</div>`).join('')}</article>`).join('')}</section>`
+  ${s.peopleIn(bk()).map((p) => `<article class="who st-${s.pstat(p)}"><header><h3>${esc(L(p.name))}</h3><span class="tag ${s.pstat(p)}">${s.statText(s.pstat(p))}</span></header>${Object.entries(p.docs).map(([k, d]) => `<div class="doc"><span class="pic ${d.s}" ${pics[p.id + k] ? `style="background-image:url(${pics[p.id + k]})"` : ''} aria-hidden="true">${pics[p.id + k] ? '' : ic({ passport: 'book-open-text', qid: 'identification-card', photo: 'user' }[k])}${d.s === 'ok' ? `<i>${ic('check')}</i>` : ''}</span><div><b>${L(docs[k])}</b><small class="${d.s === 'bad' ? 'err' : ''}">${d.s === 'bad' && d.why ? esc(L(d.why)) : t(...dtext[d.s])}</small></div>${d.s === 'none' || d.s === 'bad' ? `<button class="btn small" data-do="shoot" data-id="${p.id}" data-k="${k}" aria-label="${t('إرسال', 'Send')} ${L(docs[k])}، ${esc(L(p.name))}">${ic('camera')}${t('إرسال', 'Send')}</button>` : ''}</div>`).join('')}</article>`).join('')}</section>`
 }
 function tickets() {
   const b = bk(), tr = trip(), ok = s.peopleIn(b).filter((p) => s.pstat(p) === 'ready' && (!bus() || p.seat)), wait = s.peopleIn(b).filter((p) => !ok.includes(p))
   return `<section class="pad"><h1 class="title">${t('التذاكر', 'Tickets')}</h1><p class="muted">${t('تذكرة لكل مسافر، يمسحها المشرف عند الصعود.', 'One ticket each. Your leader scans it at boarding.')}</p>
   ${bus() && s.papersDone(b) ? `<button class="btn line" style="margin-top:1rem" data-do="seats">${s.seated(b) ? t('غيّروا المقاعد', 'Change seats') : t('اختاروا المقاعد', 'Choose seats')}</button>` : ''}
-  ${ok.map((p) => `<article class="ticket"><header><span class="logo" style="font-size:1.7rem">${C.logo}</span><span class="num">${p.id}</span></header><div class="in"><h3>${esc(L(p.name))}</h3><dl>
+  ${ok.map((p) => `<article class="ticket"><header><span class="logo" style="font-size:1.7rem">${C.logo}</span><span class="num">${p.id}</span></header><div class="in"><h3>${esc(L(p.name))}</h3><p class="line"><b>${L(stops.doha)}</b><span>${ic(bus() ? 'bus' : 'airplane-tilt')}</span><b>${L(cities[prog().legs.find(([c]) => hotels[c])[0]])}</b></p><dl>
   <div class="w"><dt>${t('التجمع', 'Meet')}</dt><dd>${s.fdate(tr.date)}، ${s.ftime(s.less(prog().time, 60))}<br>${place()}</dd></div>
   ${bus() ? `<div><dt>${t('الباص', 'Bus')}</dt><dd>${tr.bus || t('يحدد لاحقاً', 'To follow')}</dd></div><div><dt>${t('المقعد', 'Seat')}</dt><dd>${p.seat}</dd></div>` : ''}<div><dt>${t('الغرفة', 'Room')}</dt><dd>${tr.ok ? s.roomNo(p) : t('تصلكم قريباً', 'To follow')}</dd></div>
   <div class="w"><dt>${t('السكن', 'Hotels')}</dt><dd>${prog().legs.filter(([c]) => hotels[c]).map(([c]) => L(hotels[c])).join('<br>')}</dd></div></dl>
-  <div class="code">${qrSvg('MNSK-' + p.id)}<p><b>${t('المشرف', 'Leader')}</b><br>${L(tr.leader)}<br><span class="ltr num">0000 0000</span><br><b>${t('المكتب', 'Office')}</b><br><span class="ltr num">${C.phone}</span></p></div></div></article>`).join('')}
-  ${ok.length ? `<button class="btn" style="margin-top:1.2rem;width:100%" data-do="print">${t('اطبعوا التذاكر', 'Print the tickets')}</button>` : ''}
+  <div class="code">${qrSvg('MNSK-' + p.id)}<p><b>${t('المشرف', 'Leader')}</b><br>${L(s.leaderOf(tr))}${tr.leader ? '<br><span class="ltr num">0000 0000</span>' : ''}<br><b>${t('المكتب', 'Office')}</b><br><span class="ltr num">${C.phone}</span></p></div></div></article>`).join('')}
+  ${ok.length ? `<button class="btn" style="margin-top:1.2rem;width:100%" data-do="print">${ic('printer')}${t('اطبعوا التذاكر', 'Print the tickets')}</button>` : ''}
   ${wait.length ? `<ul class="list" style="margin-top:1rem">${wait.map((p) => `<li><span><b>${esc(L(p.name))}</b><br><span class="muted">${s.pstat(p) === 'ready' ? t('تظهر التذكرة بعد اختيار المقعد.', 'The ticket appears once a seat is chosen.') : t('تظهر التذكرة بعد جاهزية المستندات والتأشيرة.', 'The ticket appears when papers and visa are ready.')}</span></span></li>`).join('')}</ul>` : ''}</section>`
 }
 function plan() {
   const p = prog(), tr = trip(), out = [[1, '', t(`التحرك من الدوحة ${s.ftime(p.time)}`, `Leave Doha at ${s.ftime(p.time)}`)]]; let d = p.by === 'bus' ? 2 : 1
   for (const [i, [c, n]] of p.legs.entries()) { out.push([d, c, i ? t(`الانتقال إلى ${cities[c].ar}، ${s.nNights(n)}`, `Move to ${cities[c].en}, ${s.nNights(n)}`) : t(`الوصول إلى ${cities[c].ar}، ${s.nNights(n)}`, `Arrive in ${cities[c].en}, ${s.nNights(n)}`)]); d += n }
   out.push([p.days, '', t('الوصول إلى الدوحة', 'Arrive in Doha')])
-  return out.map(([k, c, x]) => `<li class="${c}"><div><b>${x}</b><br><span class="muted">${t('اليوم', 'Day')} ${k}، ${s.fdate(s.plus(tr.date, k - 1))}</span></div></li>`).join('')
+  return out.map(([k, c, x]) => `<li class="${c}"><div><b>${x}</b><br><span class="muted">${t('اليوم', 'Day')} ${k}، ${s.fdate(s.plus(tr.date, k - 1))}</span>${{ md: 1, mk: 1 }[c] ? `<img loading="lazy" src="${C.img(C.pics[c === 'md' ? 'madinah' : 'makkah'], 800, 450)}" alt="${c === 'md' ? t('المسجد النبوي', 'The Prophet’s Mosque') : t('المسجد الحرام', 'The Sacred Mosque')}">` : ''}</div></li>`).join('')
 }
 const answers = () => { const f = find.trim().toLowerCase(), l = s.get().faq.filter((x) => !f || (L(x.q) + L(x.a)).toLowerCase().includes(f)); return l.length ? l.map((x) => `<details><summary>${esc(L(x.q))}</summary><p>${esc(L(x.a))}</p></details>`).join('') : `<p style="padding-top:1rem">${t('لم نجد جواباً بهذه الكلمة. اسألونا مباشرة.', 'No answer with that word. Ask us directly.')} <button class="link" data-do="talk">${t('تواصلوا معنا', 'Talk to us')}</button></p>` }
 function guide() {
@@ -79,8 +82,8 @@ function guide() {
 }
 function draw() {
   const k = tab(), v = { home, papers, tickets, guide }[k]
-  return `${strip('app')}<div class="phone"><header class="bar">${logo('#home', 1.9)}<div class="row"><button data-do="size">${t('حجم الخط', 'Text size')}</button><button data-do="lang" aria-label="${t('English', 'العربية')}">${t('EN', 'ع')}</button></div></header><main>${v()}</main>
-  <nav class="tabs" aria-label="${t('التنقل', 'Navigation')}">${[['home', t('رحلتي', 'My trip')], ['papers', t('المستندات', 'Papers')], ['tickets', t('التذاكر', 'Tickets')], ['guide', t('الدليل', 'Guide')]].map(([x, l]) => `<a href="#${x}"${x === k ? ' aria-current="page"' : ''}>${l}${x === 'papers' && s.peopleIn(bk()).some((p) => s.pstat(p) === 'missing') ? '<i></i>' : ''}</a>`).join('')}</nav></div>`
+  return `${strip('app')}<div class="phone at-${k === 'home' ? day ? 'day' : 'home' : k}"><header class="bar">${logo('#home', 1.9)}<div class="row"><button data-do="size" aria-label="${t('حجم الخط', 'Text size')}">${ic('text-aa')}</button><button data-do="lang" aria-label="${t('English', 'العربية')}">${t('EN', 'ع')}</button></div></header><main>${v()}</main>
+  <nav class="tabs" aria-label="${t('التنقل', 'Navigation')}">${[['home', t('رحلتي', 'My trip'), 'path'], ['papers', t('المستندات', 'Papers'), 'files'], ['tickets', t('التذاكر', 'Tickets'), 'ticket'], ['guide', t('الدليل', 'Guide'), 'map-trifold']].map(([x, l, i]) => `<a href="#${x}"${x === k ? ' aria-current="page"' : ''}>${ic(i)}<span>${l}</span>${x === 'papers' && s.peopleIn(bk()).some((p) => s.pstat(p) === 'missing') ? '<i></i>' : ''}</a>`).join('')}</nav></div>`
 }
 
 // ---- sending a paper, with simple checks done on the phone itself
@@ -116,7 +119,7 @@ function seats() {
 
 const repaint = page({ draw, changed: () => { if ($('dialog[open]')?.dataset.id === 'seats') seats() }, on: {
   size: () => { size = (size + 1) % 3; localStorage.setItem('manasek.size', size); setSize(); toast([t('الخط العادي', 'Normal text'), t('خط كبير', 'Large text'), t('خط أكبر', 'Largest text')][size]) },
-  day: () => { day = !day; repaint(); scrollTo(0, 0) },
+  day: () => { day = !day; turn(() => { repaint(); scrollTo({ top: 0, behavior: 'instant' }) }) },
   reply: (d) => { s.run('reply', d.id); toast(t('شكراً لكم. نكمل الإجراء الآن.', 'Thank you. We are carrying on.')) },
   receipt: () => { s.run('receipt', bk().id); toast(t('وصلنا الإيصال، وسنؤكده لكم.', 'We have the receipt and will confirm it.')) },
   shoot: (d) => { up = { id: d.id, k: d.k, url: '', ok: false }; shoot() },
@@ -141,5 +144,5 @@ const repaint = page({ draw, changed: () => { if ($('dialog[open]')?.dataset.id 
   talk: () => dialog(`<div class="dlg">${head(t('تواصلوا معنا', 'Talk to us'))}<p>${t('رقم واحد للجميع، وكل موظف يرى ملف رحلتكم كاملاً.', 'One number for everyone, and every member of staff sees your whole trip.')}</p><p style="font-size:1.6rem;font-weight:700"><span class="ltr num">${C.phone}</span></p><p>${L(C.address)}</p></div>`),
   msgs: () => { const l = s.get().msgs.filter((m) => m.bk === bk().id); dialog(`<div class="dlg">${head(t('ما يصلكم على واتساب', 'What reaches you on WhatsApp'))}<p class="muted">${t('هذه معاينة. لم تُرسل أي رسالة حقيقية.', 'A preview. No real message was sent.')}</p>${l.length ? l.map((m) => `<div class="bubble"><time>${time(m.at)}</time>${esc(L(m))}</div>`).join('') : `<p>${t('لا رسائل بعد. تظهر هنا عند قبول مستند أو صدور تأشيرة.', 'No messages yet. They appear when a paper is accepted or a visa is issued.')}</p>`}</div>`) },
 } })
-addEventListener('hashchange', () => { repaint(); scrollTo({ top: 0, behavior: 'instant' }) })
+addEventListener('hashchange', () => turn(() => { repaint(); scrollTo({ top: 0, behavior: 'instant' }) }))
 document.addEventListener('input', (e) => { if (e.target.id === 'find') { find = e.target.value; $('#ans').innerHTML = answers() } })

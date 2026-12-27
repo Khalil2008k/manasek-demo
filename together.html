@@ -5,17 +5,15 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12343d">
 <title>الجوال والمكتب معاً | المناسك، نسخة عرض</title>
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alyamama:wght@300..900&family=Reem+Kufi:wght@400..700&display=swap">
-<link rel="stylesheet" href="base.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/alyamama-arabic.woff2" crossorigin><link rel="stylesheet" href="base.css">
 <style>
-html, body { height: 100% } body { display: flex; flex-direction: column; background: var(--sky2); height: 100dvh }
+html, body { height: 100% } body { display: flex; flex-direction: column; background: #c9d8de; height: 100dvh }
 .story { background: #fff; padding: .9rem max(1rem, 3vw); display: grid; grid-template-columns: 1fr auto; gap: .3rem 2rem; align-items: center }
-.story h1 { font: 700 1.25rem/1.5 var(--text); word-spacing: 0 } .story p { max-width: 60em }
-.dots { display: flex; gap: .3rem; grid-column: 1 / -1 } .dots i { flex: 1; height: 4px; background: var(--sky2); border-radius: 2px } .dots .on { background: var(--ink) }
+.story h1 { font: 700 1.375rem/1.5 var(--text); word-spacing: 0 } .story p { max-width: 60em }
+.dots { display: flex; gap: .3rem; grid-column: 1 / -1 } .dots i { flex: 1; height: 5px; background: #dfe7ea; border-radius: 3px; transition: background .3s } .dots .on { background: var(--ink) }
 .pair { flex: 1; min-height: 0; display: grid; grid-template-columns: 24.5rem minmax(0, 1fr); gap: 1.2rem; padding: 1.2rem max(1rem, 3vw) }
 iframe { width: 100%; height: 100%; border: 0; background: #fff; border-radius: 16px; display: block }
-.dev { background: var(--ink); padding: .6rem; border-radius: 28px; min-height: 0 } .dev iframe { border-radius: 20px } .off { min-height: 0 }
+.dev { background: var(--ink); padding: .6rem; border-radius: 30px; box-shadow: 0 24px 40px -22px rgb(18 52 61 / .6); min-height: 0 } .dev iframe { border-radius: 20px } .off { min-height: 0 }
 .sw { display: none }
 @media (max-width: 900px) {
   .strip { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; flex: none } .story { grid-template-columns: 1fr; padding: .7rem 1rem } .story h1 { font-size: 1.125rem } .story p { font-size: 1rem; line-height: 1.55 } .story .btn { min-height: 2.75rem }
